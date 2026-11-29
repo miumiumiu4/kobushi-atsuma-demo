@@ -60,6 +60,7 @@ p { margin: 0 0 1.2em; }
 /* デモの帯 */
 .demo-bar { background: var(--ink); color: var(--bg); font-size: .72rem; text-align: center; padding: 6px 16px; letter-spacing: .08em; line-height: 1.6; }
 .demo-bar a { color: inherit; }
+.demo-form-note { margin: 0; padding: 10px 14px; border: 1px dashed var(--ink-3); border-radius: 8px; font-size: .85rem; line-height: 1.7; }
 
 /* ヘッダー */
 .site-header { position: sticky; top: 0; z-index: 80; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }

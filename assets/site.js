@@ -51,7 +51,6 @@
   const header = document.createElement("div");
   header.innerHTML = `
     <a class="skip" href="#main">本文へ移動</a>
-    <div class="demo-bar">Web サイトの<strong>制作サンプル（非公式）</strong>です。正式なサイトは <a href="${C.OFFICIAL_URL}" rel="noopener">kobushi-atsuma.com</a></div>
     <header class="site-header">
       <div class="wrap">
         <a class="logo" href="index.html"><b>こぶしの湯あつま</b><small>KOBUSHI NO YU ATSUMA</small></a>
@@ -81,6 +80,11 @@
       </div>
     </div>`;
   document.body.prepend(...header.childNodes);
+  // 「非公式の制作サンプル」の帯は HTML に直接書いてある（_band.txt）。本文へ移動リンクのすぐ下に並べ直す
+  const demoBar = document.getElementById("demoBar");
+  if (demoBar) document.querySelector(".skip")?.after(demoBar);
+  // Google 連携の URL が入ったら「見本のため送信されません」の注意を消す
+  if (C.GAS_URL) document.querySelectorAll(".demo-form-note").forEach((el) => el.remove());
 
   const drawer = document.getElementById("drawer"), menuBtn = document.getElementById("menuBtn");
   const setDrawer = (open) => {
